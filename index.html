@@ -217,7 +217,7 @@ C:\PXP&gt; LOAD PORTFOLIO.EXE<br>[##########] 100%<br>READY_
 <div style="border-top:1px solid #9a9393;margin-top:64px;padding-top:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;font-size:14px">
 <div style="display:flex;gap:16px;align-items:center">
 <span><span data-k="visitor">You are visitor number</span></span>
-<span class="mono" style="border:2px inset #9a9393;padding:4px 12px;letter-spacing:6px;font-weight:700;font-size:18px">000001</span>
+<span id="visitor-count" class="mono" style="border:2px inset #9a9393;padding:4px 12px;letter-spacing:6px;font-weight:700;font-size:18px">------</span>
 </div>
 <span class="uc">UNDER CONSTRUCTION</span>
 </div>
@@ -240,6 +240,15 @@ function setLang(l){
  try{localStorage.setItem('pxpLang',l);}catch(e){}
 }
 (function(){var l='en';try{var s=localStorage.getItem('pxpLang');if(s==='es'||s==='en')l=s;else if((navigator.language||'').toLowerCase().indexOf('es')===0)l='es';}catch(e){}setLang(l);})();
+(function(){var el=document.getElementById('visitor-count');if(!el||!window.fetch)return;
+ var base='https://abacus.jasoncameron.dev/',k='pxparchitecture.com/visits',seen=false;
+ try{seen=sessionStorage.getItem('pxpCounted')==='1';}catch(e){}
+ fetch(base+(seen?'get/':'hit/')+k).then(function(r){return r.json();}).then(function(d){
+  if(typeof d.value!=='number')return;
+  try{sessionStorage.setItem('pxpCounted','1');}catch(e){}
+  el.textContent=String(d.value).padStart(6,'0');
+ }).catch(function(){});
+})();
 </script>
 </body>
 </html>
