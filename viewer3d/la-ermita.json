@@ -1,6 +1,6 @@
 {
  "file": "la-ermita.glb",
- "bytes": 4890396,
+ "bytes": 6379884,
  "box": [
   [
    -32,
@@ -108,7 +108,7 @@
     "en": "Rooms",
     "es": "Ambientes"
    },
-   "cut": 3.4
+   "cut": 3.1
   }
  ]
 }
