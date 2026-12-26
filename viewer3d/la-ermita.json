@@ -1,0 +1,114 @@
+{
+ "file": "la-ermita.glb",
+ "bytes": 4890396,
+ "box": [
+  [
+   -32,
+   -2,
+   -24
+  ],
+  [
+   32,
+   9,
+   24
+  ]
+ ],
+ "centre": [
+  0,
+  2.5,
+  0
+ ],
+ "top": 15.5,
+ "bottom": 0,
+ "finish": "colour",
+ "sun": [
+  -0.6,
+  1,
+  -0.5
+ ],
+ "views": [
+  {
+   "label": {
+    "en": "Courtyard",
+    "es": "Patio"
+   },
+   "dir": [
+    0.25,
+    0.62,
+    1
+   ],
+   "zoom": 1.5,
+   "target": [
+    0,
+    1.5,
+    0
+   ]
+  },
+  {
+   "label": {
+    "en": "Street",
+    "es": "Calle"
+   },
+   "dir": [
+    -1,
+    0.32,
+    0.62
+   ],
+   "zoom": 1.0,
+   "target": [
+    -13,
+    2.5,
+    8
+   ]
+  },
+  {
+   "label": {
+    "en": "Pool",
+    "es": "Piscina"
+   },
+   "dir": [
+    0.75,
+    0.5,
+    -1
+   ],
+   "zoom": 1.05,
+   "target": [
+    10,
+    2,
+    -8
+   ]
+  },
+  {
+   "label": {
+    "en": "Plan",
+    "es": "Planta"
+   },
+   "dir": [
+    0,
+    1,
+    0.01
+   ],
+   "zoom": 1.95,
+   "target": [
+    0,
+    2.5,
+    0
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "label": {
+    "en": "Whole house",
+    "es": "Casa completa"
+   }
+  },
+  {
+   "label": {
+    "en": "Rooms",
+    "es": "Ambientes"
+   },
+   "cut": 3.4
+  }
+ ]
+}

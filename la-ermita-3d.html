@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-model="viewer3d/la-ermita.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Ermita in 3D | PXP Architecture &amp; Partners</title>
+<meta name="description" content="Interactive 3D model of La Ermita, a country house in Chiquimula, Guatemala, by PXP Architecture &amp; Partners.">
+<link rel="icon" href="pxp-logo.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:#f0eee9;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid #9a9393}
+header img{height:24px;max-width:46vw;display:block;filter:brightness(0) invert(1)}
+h1{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.01em}
+header a{color:#79b6d8;font-size:14px}
+.btn{min-height:44px;padding:6px 14px;font:700 14px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;background:#f0eee9;border:3px outset #9a9393;border-radius:0;cursor:pointer}
+.btn[aria-pressed=true]{background:#fff;border-style:inset;box-shadow:inset 0 0 0 2px #4a6275}
+.btn:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #79b6d8;outline-offset:2px}
+main{flex:1;position:relative;min-height:320px;background:#e4e1da}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;color:#2b3943;background:#e4e1da}
+#msg[hidden],#hint[hidden]{display:none}
+#msg i{display:block;width:240px;height:6px;background:#c9c4ba}
+#msg i b{display:block;height:100%;width:0;background:#4a6275}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:max-content;max-width:calc(100% - 32px);padding:4px 12px;text-align:center;color:#2b3943;background:#e4e1dae0;font-size:14px;pointer-events:none}
+#bar{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;padding:12px clamp(16px,3vw,40px) 16px;border-top:1px solid #9a9393}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0 0 4px;font-size:13px;color:#c9c4ba}
+.set{display:flex;flex-wrap:wrap;gap:4px}
+#cut{width:180px;height:44px;margin:0;accent-color:#79b6d8;display:block}
+@media(max-width:720px){
+ h1{order:3}
+ header a{order:4}
+ #bar{gap:8px 20px;max-height:42vh;overflow-y:auto}
+ .btn{padding:6px 10px;font-size:13px}
+ main{min-height:240px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./viewer3d/lib/three.module.js"}}</script>
+</head>
+<body>
+<header>
+<img src="pxp-logo.svg" alt="PXP Architecture and Partners">
+<h1>La Ermita</h1>
+<a href="la-ermita.html">&lt;&lt; <span data-k="back">Back to project</span></a>
+<div class="set"><button class="btn" id="lang-en" type="button" aria-label="English">EN</button><button class="btn" id="lang-es" type="button" aria-label="Español">ES</button></div>
+</header>
+<main>
+<canvas id="view" tabindex="0"></canvas>
+<div id="hint" data-k="hint" hidden></div>
+<div id="msg" role="status"><span id="msgt" data-k="loading">Loading the model</span><i><b id="fill"></b></i></div>
+</main>
+<div id="bar">
+<fieldset><legend data-k="views">View</legend><div class="set" id="views"></div></fieldset>
+<fieldset><legend data-k="levels">Look inside</legend><div class="set" id="levels"></div></fieldset>
+<fieldset><legend><label for="cut" data-k="cut">Cut height</label></legend><input id="cut" type="range" min="0" max="1000" value="1000"></fieldset>
+<fieldset><legend data-k="finish">Finish</legend><div class="set" id="finish"></div></fieldset>
+<fieldset><legend data-k="show">Show</legend><div class="set" id="layers"></div></fieldset>
+</div>
+<script type="module" src="viewer3d/viewer.js"></script>
+</body>
+</html>

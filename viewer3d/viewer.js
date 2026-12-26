@@ -79,7 +79,12 @@ async function start() {
       float near = 1. - smoothstep(.25, .8, max(w.x, w.y)), tint = fract(sin(dot(vec2(floor(q.x), row), vec2(12.99, 78.23))) * 43758.5);
       if (abs(n.y) < .5) diffuseColor.rgb *= mix(1., mix(.82 + .36 * tint, 1.35, joint), near);`,
     deck: `float q = vWorld.x / .14, w = fwidth(q), g = min(fract(q), 1. - fract(q));
-      diffuseColor.rgb *= mix(1., mix(.55, .92 + .16 * fract(sin(floor(q) * 91.7) * 4375.5), smoothstep(.03, .03 + w * 1.5, g)), 1. - smoothstep(.3, .9, w));`
+      diffuseColor.rgb *= mix(1., mix(.55, .92 + .16 * fract(sin(floor(q) * 91.7) * 4375.5), smoothstep(.03, .03 + w * 1.5, g)), 1. - smoothstep(.3, .9, w));`,
+    teja: `if (abs(n.y) > .3 && abs(n.y) < .999) { vec2 d = normalize(n.xz), q = vec2(dot(vWorld.xz, vec2(-d.y, d.x)) / .22, dot(vWorld.xz, d) / .34);
+      vec2 w = fwidth(q); float near = 1. - smoothstep(.25, .8, max(w.x, w.y)), tint = fract(sin(dot(floor(q), vec2(12.99, 78.23))) * 43758.5);
+      diffuseColor.rgb *= mix(1., (.72 + .36 * sin(3.14159 * fract(q.x))) * (.9 + .2 * tint) * mix(.75, 1., smoothstep(0., .12, fract(q.y))), near); }`,
+    floor: `vec2 q = vWorld.xz / .25, w = fwidth(q), g = min(fract(q), 1. - fract(q)); float tint = fract(sin(dot(floor(q), vec2(12.99, 78.23))) * 43758.5);
+      if (abs(n.y) > .5) diffuseColor.rgb *= mix(1., mix(.72, .93 + .14 * tint, min(smoothstep(.02, .02 + w.x * 1.5, g.x), smoothstep(.02, .02 + w.y * 1.5, g.y))), 1. - smoothstep(.25, .8, max(w.x, w.y)));`
   };
   const poche = (m, pattern) => {
     m.onBeforeCompile = s => {
@@ -143,7 +148,7 @@ async function start() {
   controls.addEventListener('start', () => { tween = null; $('hint').hidden = true; });
 
   function goTo(v) {
-    const narrow = Math.max(1, 1.25 / camera.aspect), dir = new THREE.Vector3(...v.dir).normalize();
+    const narrow = Math.max(1, 1.6 / camera.aspect), dir = new THREE.Vector3(...v.dir).normalize();
     const target = v.target ? new THREE.Vector3(...v.target) : centre.clone();
     const end = new THREE.Spherical().setFromVector3(dir.multiplyScalar(radius * v.zoom * narrow));
     const from = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), t0 = controls.target.clone();
