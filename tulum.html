@@ -76,6 +76,15 @@ button.btn{padding:6px 14px;font-size:12px}
 </div>
 </div>
 
+<div class="lt sec">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div class="label"><span data-k="model3d">3D model</span></div>
+<a href="tulum-3d.html" class="shot" style="display:block;border:1px solid #9a9393"><img loading="lazy" src="tulum-3d.jpg" width="2000" height="1000" alt="Tulum, interactive 3D model"></a>
+<p class="body" style="max-width:640px"><span data-k="model3dText">Turn the building, cut it open level by level and look out from the pool terrace. The beach is an illustrative setting.</span></p>
+<div><a class="btn" href="tulum-3d.html"><span data-k="open3d">Explore in 3D</span></a></div>
+</div>
+</div>
+
 <div class="dk">
 <div class="shot"><img loading="lazy" src="tulum-01-terrace.jpg" alt="Tulum Boutique Hotel, terrace"></div>
 <div class="shot" style="margin-top:2px"><img loading="lazy" src="tulum-02-pool.jpg" alt="Tulum Boutique Hotel, pool"></div>
@@ -98,7 +107,7 @@ button.btn{padding:6px 14px;font-size:12px}
 </div>
 
 <script>
-var I18N={"en": {"back": "Back to index", "tag": "Unbuilt work / Tulum", "desc": "A boutique hotel set in the jungle of Tulum, Mexico. A curved, horseshoe-shaped building with shaded terraces and a pool among the trees.", "kLocation": "Location", "vLocation": "Tulum, Quintana Roo, Mexico", "kProgram": "Program", "vProgram": "Boutique hotel", "kStatus": "Status", "vStatus": "Unbuilt / design", "request": "Request a service"}, "es": {"back": "Volver al índice", "tag": "Obra no construida / Tulum", "desc": "Un hotel boutique en la selva de Tulum, México. Un edificio curvo en forma de herradura, con terrazas en sombra y piscina entre los árboles.", "kLocation": "Ubicación", "vLocation": "Tulum, Quintana Roo, México", "kProgram": "Programa", "vProgram": "Hotel boutique", "kStatus": "Estado", "vStatus": "No construido / diseño", "request": "Solicitar un servicio"}};
+var I18N={"en": {"back": "Back to index", "model3d": "3D model", "model3dText": "Turn the building, cut it open level by level and look out from the pool terrace. The beach is an illustrative setting.", "open3d": "Explore in 3D", "tag": "Unbuilt work / Tulum", "desc": "A boutique hotel set in the jungle of Tulum, Mexico. A curved, horseshoe-shaped building with shaded terraces and a pool among the trees.", "kLocation": "Location", "vLocation": "Tulum, Quintana Roo, Mexico", "kProgram": "Program", "vProgram": "Boutique hotel", "kStatus": "Status", "vStatus": "Unbuilt / design", "request": "Request a service"}, "es": {"back": "Volver al índice", "model3d": "Modelo 3D", "model3dText": "Gire el edificio, córtelo nivel por nivel y mire desde la terraza de la piscina. La playa es un entorno ilustrativo.", "open3d": "Explorar en 3D", "tag": "Obra no construida / Tulum", "desc": "Un hotel boutique en la selva de Tulum, México. Un edificio curvo en forma de herradura, con terrazas en sombra y piscina entre los árboles.", "kLocation": "Ubicación", "vLocation": "Tulum, Quintana Roo, México", "kProgram": "Programa", "vProgram": "Hotel boutique", "kStatus": "Estado", "vStatus": "No construido / diseño", "request": "Solicitar un servicio"}};
 function setLang(l){
  var t=I18N[l]||I18N.en;
  document.documentElement.lang=l;

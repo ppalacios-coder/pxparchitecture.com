@@ -7,10 +7,10 @@ const $ = id => document.getElementById(id);
 const TEXT = {
   en: {back: 'Back to project', loading: 'Loading the model', failed: 'The 3D model could not be loaded on this device.', hint: 'Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move',
     views: 'View', levels: 'Look inside', cut: 'Cut height', finish: 'Finish', show: 'Show', clay: 'White model', colour: 'Materials',
-    roof: 'Roof', furniture: 'Furniture', site: 'Terrain', canvas: '3D model of the house. Arrow keys turn it, plus and minus zoom.'},
+    roof: 'Roof', furniture: 'Furniture', site: 'Terrain', canvas: '3D model of the project. Arrow keys turn it, plus and minus zoom.'},
   es: {back: 'Volver al proyecto', loading: 'Cargando el modelo', failed: 'No se pudo cargar el modelo 3D en este dispositivo.', hint: 'Arrastre para girar, pellizque o use la rueda para acercar, dos dedos o botón derecho para mover',
     views: 'Vista', levels: 'Ver el interior', cut: 'Altura de corte', finish: 'Acabado', show: 'Mostrar', clay: 'Maqueta blanca', colour: 'Materiales',
-    roof: 'Techo', furniture: 'Mobiliario', site: 'Terreno', canvas: 'Modelo 3D de la casa. Las flechas lo giran, más y menos acercan.'}
+    roof: 'Techo', furniture: 'Mobiliario', site: 'Terreno', canvas: 'Modelo 3D del proyecto. Las flechas lo giran, más y menos acercan.'}
 };
 let lang = 'en';
 try { lang = localStorage.getItem('pxpLang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'); } catch {}
@@ -120,6 +120,37 @@ async function start() {
     o.castShadow = !glass; o.receiveShadow = !glass; o.renderOrder = glass ? 2 : 0;
   });
 
+  // Optional seafront: flat sand and water, set by "sea" in the model's .json file. "toward" is the plan direction of the open sea,
+  // "shore" the distance from the origin to the waterline in metres, "level" the height of the sand, "fade" where it dissolves into the background.
+  if (info.sea) {
+    const {toward, shore, level, fade} = info.sea, n = Math.hypot(...toward), bg = scene.background.clone().convertLinearToSRGB();
+    const beach = white => {
+      const m = new THREE.MeshLambertMaterial({color: 0xffffff});
+      m.onBeforeCompile = q => {
+        Object.assign(q.uniforms, {sea: {value: new THREE.Vector3(toward[0] / n, toward[1] / n, shore)}, fade: {value: new THREE.Vector2(...fade)}, paper: {value: bg}});
+        q.vertexShader = 'varying vec3 vWorld;\n' + q.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.)).xyz;');
+        q.fragmentShader = `varying vec3 vWorld; uniform vec3 sea, paper; uniform vec2 fade;
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
+          float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+          ` + q.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+          { vec2 p = vWorld.xz; float along = dot(p, vec2(-sea.y, sea.x)), d = dot(p, sea.xy) - sea.z + 1.6 * sin(along * .07) + .7 * sin(along * .19 + 1.) + .5 * noise(p * .6);
+            float px = max(fwidth(p.x), fwidth(p.y)), near = 1. - smoothstep(.15, .6, px);
+            vec3 sand = vec3(.80, .70, .53) * (1. + .10 * (noise(p * .35) - .5) + .12 * near * (noise(p * 5.) - .5));
+            sand = mix(sand, vec3(.56, .46, .33), smoothstep(-5., -.6, d));
+            float ripple = noise(vec2(d * 1.1, along * .22)) * .6 + noise(vec2(d * 2.7, along * .5)) * .4;
+            vec3 water = mix(vec3(.33, .66, .60), vec3(.06, .38, .42), smoothstep(0., 45., d)); water = mix(water, vec3(.02, .17, .27), smoothstep(40., 190., d));
+            water *= 1. + .28 * (1. - smoothstep(.3, 1.4, px)) * (ripple - .5);
+            float foam = smoothstep(1.3, .2, abs(d - .7)) + .7 * smoothstep(.8, .1, abs(d - 6. - 1.2 * noise(vec2(along * .12, 3.)))) * step(.42, noise(vec2(along * .16, 9.)));
+            vec3 c = mix(mix(sand, water, smoothstep(-.1, .5, d)), vec3(.93, .95, .93), clamp(foam, 0., 1.) * .8);
+            diffuseColor.rgb = ${white ? 'mix(vec3(.80, .79, .76), vec3(dot(c, vec3(.3, .5, .2))) * vec3(.9, 1., 1.06) + .22, .55)' : 'c'}; }`)
+          .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb = mix(gl_FragColor.rgb, paper, smoothstep(fade.x, fade.y, length(vWorld.xz)));');
+      };
+      m.customProgramCacheKey = () => 'beach' + white; return m;
+    };
+    const flat = new THREE.Mesh(new THREE.CircleGeometry(fade[1] + 5, 96).rotateX(-Math.PI / 2).translate(0, level, 0));
+    flat.userData = {colour: beach(false), clay: beach(true)}; flat.receiveShadow = true; model.add(flat); (groups.site ||= []).push(flat);
+  }
+
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 1.75));
   const sun = new THREE.DirectionalLight(0xfff4e2, 2.0);
   sun.position.copy(centre).add(new THREE.Vector3(...info.sun).normalize().multiplyScalar(radius * 2.5)); sun.target.position.copy(centre);
@@ -127,9 +158,9 @@ async function start() {
   Object.assign(sun.shadow.camera, {left: -radius, right: radius, top: radius, bottom: -radius, near: radius * .5, far: radius * 5});
   scene.add(sun, sun.target);
 
-  const camera = new THREE.PerspectiveCamera(35, 1, 1.5, radius * 30);
+  const camera = new THREE.PerspectiveCamera(35, 1, info.sea ? 1 : 1.5, info.sea ? info.sea.fade[1] * 1.3 : radius * 30);
   const controls = new OrbitControls(camera, canvas);
-  controls.maxPolarAngle = Math.PI * .56; controls.minDistance = 3; controls.maxDistance = radius * 6; controls.enableDamping = true;
+  controls.maxPolarAngle = Math.PI * (info.sea ? .492 : .56); controls.minDistance = 3; controls.maxDistance = radius * 6; controls.enableDamping = true;
 
   let queued = false, tween = null;
   const draw = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -193,6 +224,7 @@ async function start() {
   });
   const w = main.clientWidth, h = main.clientHeight; camera.aspect = w / h; camera.updateProjectionMatrix();
   camera.position.copy(centre).add(new THREE.Vector3(...info.views[0].dir)); controls.target.copy(centre);
+  if (info.note) { const p = document.createElement('p'); p.style.cssText = 'position:absolute;left:0;top:0;margin:0;padding:6px 12px;font-size:13px;color:#33424d;background:rgba(228,225,218,.8);pointer-events:none'; p.textContent = info.note[lang]; labels.push([p, info.note]); main.append(p); }
   finish(info.finish); setCut(top); goTo(info.views[0])(1); resize.observe(main);
   $('msg').hidden = true; $('hint').hidden = false; setTimeout(() => { $('hint').hidden = true; }, 8000);
 }
