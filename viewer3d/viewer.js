@@ -112,11 +112,11 @@ async function start() {
     (groups[layer] ||= []).push(o);
     if (o.isLine) { o.material = lineMaterial; return; }
     const src = o.material, glass = src.opacity < .98, terrain = layer === 'site', solid = !glass && !terrain && layer !== 'furniture';
-    const see = {transparent: true, opacity: .28, depthWrite: false};
+    const see = {transparent: true, opacity: src.opacity > .45 ? .5 : .28, depthWrite: false};   // .5: frosted glass
     const c = '#' + src.color.getHexString();
-    o.userData.clay = glass ? make('clay-glass', {color: 0x9fb4c0, ...see}) : terrain ? make('clay-site', {color: 0xc9c4ba, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1})
+    o.userData.clay = glass ? make('clay-glass' + see.opacity, {color: 0x9fb4c0, ...see}) : terrain ? make('clay-site', {color: 0xc9c4ba, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1})
       : make('clay' + solid, {color: 0xf4f2ee, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}, solid);
-    o.userData.colour = glass ? make('glass' + c, {color: c, ...see}) : make(src.name + c + solid, {color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}, solid, PATTERN[src.name] ? src.name : '');
+    o.userData.colour = glass ? make('glass' + see.opacity + c, {color: c, ...see}) : make(src.name + c + solid, {color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}, solid, PATTERN[src.name] ? src.name : '');
     o.castShadow = !glass; o.receiveShadow = !glass; o.renderOrder = glass ? 2 : 0;
   });
 
