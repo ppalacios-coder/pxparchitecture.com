@@ -1,0 +1,121 @@
+{
+ "file": "casco-san-rafael.glb",
+ "bytes": 3342300,
+ "box": [
+  [
+   -17,
+   0,
+   -19
+  ],
+  [
+   17,
+   10,
+   19
+  ]
+ ],
+ "centre": [
+  0,
+  3.6,
+  0
+ ],
+ "top": 11.8,
+ "bottom": 0,
+ "finish": "colour",
+ "sun": [
+  -0.75,
+  1,
+  -0.35
+ ],
+ "views": [
+  {
+   "label": {
+    "en": "Garden",
+    "es": "Jardín"
+   },
+   "dir": [
+    -1,
+    0.42,
+    -0.75
+   ],
+   "zoom": 1.75,
+   "target": [
+    0,
+    3.6,
+    0
+   ]
+  },
+  {
+   "label": {
+    "en": "Terrace",
+    "es": "Terraza"
+   },
+   "dir": [
+    -1,
+    0.3,
+    0.8
+   ],
+   "zoom": 1.75,
+   "target": [
+    0,
+    3.6,
+    0
+   ]
+  },
+  {
+   "label": {
+    "en": "Entrance",
+    "es": "Ingreso"
+   },
+   "dir": [
+    1,
+    0.62,
+    -0.5
+   ],
+   "zoom": 1.8,
+   "target": [
+    3,
+    3.6,
+    0
+   ]
+  },
+  {
+   "label": {
+    "en": "Plan",
+    "es": "Planta"
+   },
+   "dir": [
+    -0.01,
+    1,
+    0
+   ],
+   "zoom": 2.7,
+   "target": [
+    0,
+    3.6,
+    0
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "label": {
+    "en": "Whole house",
+    "es": "Casa completa"
+   }
+  },
+  {
+   "label": {
+    "en": "Upper level",
+    "es": "Nivel superior"
+   },
+   "cut": 7.0
+  },
+  {
+   "label": {
+    "en": "Lower level",
+    "es": "Nivel inferior"
+   },
+   "cut": 3.8
+  }
+ ]
+}
